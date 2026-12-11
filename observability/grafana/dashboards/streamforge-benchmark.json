@@ -1,0 +1,62 @@
+{
+  "uid": "streamforge-4m-benchmark",
+  "title": "StreamForge | 4M-event lookup benchmark",
+  "tags": ["streamforge", "benchmark", "snapshot"],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "text",
+      "title": "Recorded benchmark, not live traffic",
+      "gridPos": {"h": 4, "w": 24, "x": 0, "y": 0},
+      "options": {
+        "mode": "markdown",
+        "content": "Run: 2026-10-15 20:19 UTC. 4M events, 2M users, 16 logs. Direct C++ calls; no network cost. Filesystem cache was not controlled, so these are not cold-cache guarantees. Values below are a fixed benchmark snapshot read from `docs/telemetry-4m/lookup.csv`."
+      }
+    },
+    {
+      "id": 2,
+      "type": "bargauge",
+      "title": "Lookup throughput (calls/s)",
+      "datasource": {"type": "prometheus", "uid": "streamforge-prometheus"},
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 4},
+      "targets": [{"expr": "streamforge_benchmark_calls_per_second", "refId": "A", "instant": true, "range": false, "legendFormat": "{{phase}}"}],
+      "options": {"displayMode": "basic", "orientation": "horizontal", "showUnfilled": true},
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []}
+    },
+    {
+      "id": 3,
+      "type": "bargauge",
+      "title": "Median API latency (µs)",
+      "datasource": {"type": "prometheus", "uid": "streamforge-prometheus"},
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 4},
+      "targets": [{"expr": "streamforge_benchmark_latency_microseconds{percentile=\"p50\"}", "refId": "A", "instant": true, "range": false, "legendFormat": "{{phase}}"}],
+      "options": {"displayMode": "basic", "orientation": "horizontal", "showUnfilled": true},
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []}
+    },
+    {
+      "id": 4,
+      "type": "bargauge",
+      "title": "p95 API latency (µs)",
+      "datasource": {"type": "prometheus", "uid": "streamforge-prometheus"},
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 13},
+      "targets": [{"expr": "streamforge_benchmark_latency_microseconds{percentile=\"p95\"}", "refId": "A", "instant": true, "range": false, "legendFormat": "{{phase}}"}],
+      "options": {"displayMode": "basic", "orientation": "horizontal", "showUnfilled": true},
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []}
+    },
+    {
+      "id": 5,
+      "type": "bargauge",
+      "title": "p99 API latency (µs)",
+      "datasource": {"type": "prometheus", "uid": "streamforge-prometheus"},
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 13},
+      "targets": [{"expr": "streamforge_benchmark_latency_microseconds{percentile=\"p99\"}", "refId": "A", "instant": true, "range": false, "legendFormat": "{{phase}}"}],
+      "options": {"displayMode": "basic", "orientation": "horizontal", "showUnfilled": true},
+      "fieldConfig": {"defaults": {"unit": "short", "min": 0}, "overrides": []}
+    }
+  ]
+}

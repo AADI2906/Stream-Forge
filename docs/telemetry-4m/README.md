@@ -18,6 +18,20 @@ Offline benchmark against existing StreamForge event logs; not live-service tele
 
 Single-process, sequential calls. Throughput includes key generation; latency percentiles time only API calls. Hits read messages from disk-backed logs; misses do not. OS filesystem cache state was not controlled, so these numbers are not a cold-cache guarantee. No network costs are included. Raw phase metrics are in [lookup.csv](lookup.csv).
 
+## View in Grafana
+
+With Docker Desktop running, start the local, read-only benchmark dashboard:
+
+```bash
+read -s 'GRAFANA_ADMIN_PASSWORD?Grafana password: '
+export GRAFANA_ADMIN_PASSWORD
+docker compose -f observability/compose.yaml up -d
+```
+
+Open [localhost:3000](http://localhost:3000), sign in as `admin` with that password, and open **Dashboards → StreamForge | 4M-event lookup benchmark**. To stop it, run `docker compose -f observability/compose.yaml down` (the Grafana volume is retained).
+
+This visualizes the saved CSV, not live StreamForge traffic. It shows throughput and p50/p95/p99 API latency for the four lookup cases. Prometheus scrapes a small read-only CSV exporter; no broker code or benchmark data is changed. If you replace the CSV with another run in the same format, Grafana will show the new snapshot after the next scrape.
+
 Regenerate the synthetic dataset and rerun (data is not committed):
 
 ```bash

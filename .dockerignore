@@ -1,0 +1,6 @@
+.git
+build
+CMakeFiles
+data
+docs
+.DS_Store
