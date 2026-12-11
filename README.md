@@ -66,6 +66,10 @@ For hits, median API latency was **10.0 µs** for `latest` and **15.7 µs** for 
 
 The saved lookup run also has a [local Grafana dashboard](docs/telemetry-4m/README.md#view-in-grafana) for its throughput and latency results; it is a benchmark snapshot, not live-service monitoring.
 
+## Grafana results
+
+![Grafana results](docs/images/grafana-results.jpeg)
+
 A separate run of the **current write path** appended 50,000 first events at **2,338 writes/s**, then 50,000 randomly assigned events at **2,209 writes/s**. Those 100,000 events produced **6.66 MB of log files**. Write throughput is an area to improve; the older 4M-event dataset was generated with a previous implementation, so its old write rate is not used here.
 
 All figures measure direct C++ broker calls, **not HTTP throughput**, and have no network cost. The lookup run did not control the OS filesystem cache, so its rates are **not cold-cache guarantees**. The write and lookup figures come from different workloads and should not be compared as one end-to-end throughput number.
